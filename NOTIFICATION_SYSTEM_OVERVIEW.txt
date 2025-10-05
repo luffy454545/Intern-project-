@@ -1,0 +1,81 @@
+Rent Management System - Notification System Overview
+
+===============================================
+
+SYSTEM PURPOSE:
+The notification system automatically sends timely reminders and alerts to tenants, owners, and agents about important events in the property management process.
+
+MAIN FEATURES:
+• Multi-channel communication (WhatsApp primary, Email fallback)
+• Automated scheduling based on dates and events
+• Professional templates for all notification types
+• Comprehensive logging and analytics
+• Real-time delivery status tracking
+
+NOTIFICATION TYPES:
+
+1. RENT PAYMENT NOTIFICATIONS
+   - 5 days before due date (Reminder)
+   - 3 days before due date (Final reminder)
+   - On due date (Payment due today)
+   - 1-3 days after due date (Overdue alerts)
+
+2. AGREEMENT EXPIRY NOTIFICATIONS
+   Regular Agreements:
+   - 15 days before expiry
+   - 7 days before expiry
+   - 5 days before expiry (NEW)
+   - 3 days before expiry (NEW)
+   - On expiry day
+
+   Lease Agreements:
+   - 90 days before expiry (Renewal reminder)
+   - 60 days before expiry (Renewal reminder)
+   - 30 days before expiry (Renewal reminder)
+   - 15 days before expiry (Expiry notice)
+   - 7 days before expiry (Expiry notice)
+   - 5 days before expiry (NEW)
+   - 3 days before expiry (NEW)
+   - On expiry day
+
+3. DOCUMENT REMINDERS
+   - Lease document reminders for pending documentation
+
+COMMUNICATION CHANNELS:
+Primary: WhatsApp Business Cloud API (Instant delivery)
+Fallback: Email (Gmail with App Password support)
+
+CONFIGURATION:
+- Runs daily at 09:00 server time
+- Rent due date: 22nd of each month (configurable)
+- Fallback delay: 30 seconds
+- Automatic phone number formatting for Indian numbers
+
+API ENDPOINTS:
+Manual Triggering:
+- POST /api/notifications/send-rent-reminder
+- POST /api/notifications/send-rent-due-today
+- POST /api/notifications/send-rent-overdue
+- POST /api/notifications/send-agreement-expiry
+- POST /api/notifications/send-lease-renewal-reminder
+- POST /api/notifications/send-lease-expiry-notice
+- POST /api/notifications/send-lease-document-reminder
+
+Testing & Analytics:
+- GET /api/notifications/delivery-stats
+- GET /api/notifications/recent-status
+- POST /api/dev/run-notifications (Manual trigger)
+- GET /api/dev/notify-dry-run (Preview without sending)
+
+RECENT IMPROVEMENTS:
+- Added 5-day and 3-day notifications for agreement expiry
+- Enhanced template formatting for better readability
+- Improved error handling and logging
+
+MONITORING:
+- Real-time delivery status tracking
+- Complete message history logging
+- Success/failure rate analytics
+- Error reporting and debugging support
+
+For detailed technical documentation, see NOTIFICATION_SYSTEM.md
